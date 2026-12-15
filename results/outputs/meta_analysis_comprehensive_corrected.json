@@ -1,0 +1,99 @@
+{
+ "meta_analysis_summary": {
+  "timestamp": "2026-12-06T13:33:04.475173",
+  "analysis_centers": [
+   "CODE",
+   "IGS COMBINED",
+   "ESA FINAL"
+  ],
+  "estimand": "same-kernel exponential distance-decay amplitude A_exp of the clock-covariance fits",
+  "supersedes": "meta_analysis_comprehensive.json (deprecated 2026-12-06; see deprecated_statistic)",
+  "input_artifacts": {
+   "fit_summary": {
+    "path": "TEP-GTE/results/paper_1_TEP-GNSS/step_2_0_correlation_analysis_summary.json",
+    "sha256_16": "e1d5abb7113dd86c"
+   },
+   "gls_sensitivity": {
+    "path": "TEP-GNSS/results/outputs/step_3_8_spatial_gls_refit.json",
+    "sha256_16": "63ada6ff04e06599"
+   }
+  }
+ },
+ "deprecated_statistic": {
+  "file": "meta_analysis_comprehensive.json",
+  "verdict": "INVALID \u2014 do not cite (issue #137)",
+  "reasons": [
+   "Inputs labelled correlation_r are nonlinear least-squares fitted curve amplitudes, not sample correlation coefficients (exact float equality with the step_2_0 fit amplitudes).",
+   "Fisher z-transform with se_z = 1/sqrt(n_bins - 3) is inapplicable to a fitted regression amplitude; the archived fit amplitude errors are 0.006-0.012, not 0.20-0.21.",
+   "The IGS entry mixed the AIC-preferred Matern-kernel amplitude with exponential-kernel amplitudes of the other centers, pooling different physical parameters.",
+   "The resulting \"Not significant\" label is therefore a manufactured artifact, contradicted by the underlying fits at 17-24 sigma per center."
+  ]
+ },
+ "center_level_results": {
+  "code": {
+   "label": "CODE",
+   "same_kernel_exponential_amplitude": 0.11380125715736712,
+   "same_kernel_exponential_amplitude_error": 0.006691684059973874,
+   "same_kernel_exponential_lambda_km": 4548.557682577969,
+   "amplitude_significance_sigma": 17.00637031536893,
+   "best_fit_model_amplitude": 0.11380125715736712,
+   "best_fit_model_amplitude_error": 0.006691684059973874,
+   "best_fit_model_significance_sigma": 17.00637031536893,
+   "max_nuisance_inflated_amplitude_error": 0.05561452296345039,
+   "max_nuisance_setting": {
+    "l_nuisance_km": 3000.0,
+    "f_nuisance": 0.002
+   },
+   "conservative_significance_sigma": 2.046250711026629
+  },
+  "igs_combined": {
+   "label": "IGS COMBINED",
+   "same_kernel_exponential_amplitude": 0.19374731831517264,
+   "same_kernel_exponential_amplitude_error": 0.008516936535498698,
+   "same_kernel_exponential_lambda_km": 3763.574008822455,
+   "amplitude_significance_sigma": 22.748475054103242,
+   "best_fit_model_amplitude": 0.1520645555859098,
+   "best_fit_model_amplitude_error": 0.006298596039945638,
+   "best_fit_model_significance_sigma": 24.142611245667734,
+   "max_nuisance_inflated_amplitude_error": 0.05778998943610172,
+   "max_nuisance_setting": {
+    "l_nuisance_km": 3000.0,
+    "f_nuisance": 0.002
+   },
+   "conservative_significance_sigma": 3.3526103777782947
+  },
+  "esa_final": {
+   "label": "ESA FINAL",
+   "same_kernel_exponential_amplitude": 0.24970196442547163,
+   "same_kernel_exponential_amplitude_error": 0.012211217477117856,
+   "same_kernel_exponential_lambda_km": 3329.772858919549,
+   "amplitude_significance_sigma": 20.448572379730262,
+   "best_fit_model_amplitude": 0.24970196442547163,
+   "best_fit_model_amplitude_error": 0.012211217477117856,
+   "best_fit_model_significance_sigma": 20.448572379730262,
+   "max_nuisance_inflated_amplitude_error": 0.0731047612706456,
+   "max_nuisance_setting": {
+    "l_nuisance_km": 3000.0,
+    "f_nuisance": 0.002
+   },
+   "conservative_significance_sigma": 3.415673070882959
+  }
+ },
+ "same_kernel_exponential_combination": {
+  "pooled_amplitude": 0.1608193532219464,
+  "pooled_amplitude_error": 0.004832316346683085,
+  "nominal_significance_sigma": 33.279972105372046,
+  "independence_caveat": "CODE, IGS and ESA share stations, epochs and geodetic infrastructure; this naive inverse-variance pool is a nominal same-estimator combination, NOT three independent replications. The defensible claim is conditional cross-processing-chain replication within a shared IGS ecosystem."
+ },
+ "conservative_covariance_sensitivity": {
+  "method": "per-center amplitude errors maximally inflated by the archived step_3_8 spatial-GLS nuisance grid (l_nuisance=3000 km, f_nuisance=0.002)",
+  "significances_sigma": {
+   "code": 2.05,
+   "igs_combined": 3.35,
+   "esa_final": 3.42
+  },
+  "conclusion": "Even under the largest archived nuisance-error inflation, no center is consistent with zero amplitude."
+ },
+ "statistical_significance": "Significant",
+ "interpretation": "All three processing centers show clearly nonzero distance-decay amplitudes (17.0-22.7 sigma on archived fit errors; 2.1-3.4 sigma under maximal nuisance inflation). The correct evidence claim is conditional cross-processing-chain replication of a nonzero covariance amplitude within a shared network, with genuine product-dependent amplitude differences (CODE 0.114, IGS 0.194, ESA 0.250 on the same exponential kernel) to be quantified by a covariance-aware hierarchical analysis, not a pooled point value."
+}

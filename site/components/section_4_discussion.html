@@ -41,7 +41,7 @@
             calibrates against the corpus's fitted ρ<sub>T</sub> convention
             (Paper 6); across products the fitted scale is conditioned by
             product construction and estimator settings within a
-            ~1.0–4.8×10<sup>3</sup> km family (MGEX 1,862 ± 155 km; the
+            ~1.0–4.8×10<sup>3</sup> km family (MGEX 1,925 ± 123 km; the
             estimator-conditioned share is ≲±25% on identical station-days
             and the same band-ordered profile is recovered in both product
             families; Paper 14, Step 3.5), and the co-visibility kernel is bounded by forward
@@ -948,7 +948,7 @@
     </p>
 
     <p style="margin-top: 20px; color: #220126">
-        Validation Score: 13/13 criteria passed with 100% validation
+        Validation Score: 11/11 core criteria passed with 100% validation
         achievement. The comprehensive multiple comparison correction analysis
         across 388 statistical tests supports statistical robustness, with
         40-52% of findings surviving ultra-conservative corrections across 18
@@ -2229,32 +2229,22 @@
         </table>
     </div>
 
-    <p>Critical discriminators against atmospheric loading:</p>
+    <p>Critical discriminators against atmospheric and hydrological loading (Step 5.3, <code>step_5_3_geophysical_loading_spectral_transfer.json</code>):</p>
     <ul>
         <li>
+            Spectral-band exclusion of hydrological and synoptic loading: although continental hydrological loading (GRACE / ESMGFZ HYDL) operates on annual ($365.25$ d) and semiannual ($182.625$ d) timescales with $5\text{--}15$ mm continental correlation scales, exact discrete-time transfer through the canonical 300 s daily-OLS-detrended Hanning Welch estimator proves that per-day linear detrending removes both offset and linear drift, suppressing annual HYDL power in the $10\text{--}500\,\mu\text{Hz}$ TEP correlation band by $-101.9$ dB (leaving $1.89\times 10^{-4}$ ps RMS even under $100\%$ unmodeled 10 mm vertical-to-clock leakage, $>10^5\times$ below the $\sim 20$ ps GNSS clock floor, and $-127.7$ dB in the $30\text{--}500\,\mu\text{Hz}$ sub-diurnal continuum; direct gravitational redshift $g\,\Delta h/c^2 \approx 1.09\times 10^{-18}$ is even smaller). Semiannual HYDL is suppressed by $-89.9$ dB ($-115.7$ dB above $30\,\mu\text{Hz}$), while 5–10 day synoptic non-tidal atmospheric loading (NTAL) is suppressed by $-27.5$ to $-39.4$ dB in $10\text{--}500\,\mu\text{Hz}$ and $-53.6$ to $-65.3$ dB ($0.013\text{--}0.049$ ps) in the $30\text{--}500\,\mu\text{Hz}$ continuum where the observed signal persists (whereas an in-band $6$ h / $46.3\,\mu\text{Hz}$ signal transfers at $0.0$ dB).
+        </li>
+        <li>
             Processing immunity: GNSS analysis centers already apply
-            comprehensive atmospheric loading corrections (Global Pressure and
+            comprehensive atmospheric delay and tidal loading models (Global Pressure and
             Temperature models, Vienna Mapping Functions), yet strong
-            correlations persist (R² = 0.920-0.970)
+            correlations persist across software-diverse solutions (R² = 0.920–0.970) and raw RINEX SPP (Paper 3)
         </li>
         <li>
-            Temporal persistence: Atmospheric loading effects operate on
-            synoptic timescales (3–10 days), incompatible with the multi-year
-            correlation persistence observed
+            Hemisphere-consistent orbital velocity coupling: synoptic weather and hydrological seasonal cycles are anti-phase between the Northern and Southern Hemispheres, whereas the 25-year GNSS anisotropy modulation locks to Earth's heliocentric perihelion/aphelion orbital speed across Southern Hemisphere strata — within $0.32\text{--}0.85^\circ$ of exact perihelion anti-phase at the $1/34 = 0.0294$ circular-shift resolution floor, with the GLOBAL correlation $r = -0.888$ supported at $3.37\text{--}4.38\sigma$ across strictly non-overlapping 30-day decimated subsets, at $p = 2.00\times 10^{-4}$ ($3.72\sigma$) under the exact 30-day boxcar window-overlap null, and at Monte Carlo $p_{\rm 2s} = 6.5\times 10^{-5}$ ($3.99\sigma$) under regression-residual-matched AR(1) surrogates (Paper 2) — and separates the physical $182.625$ d semiannual component from the $175.7$ d GPS draconitic/2 harmonic by $\Delta\text{AIC} = -44.1$
         </li>
         <li>
-            Orbital velocity coupling: The observed negative correlation with
-            Earth's orbital speed (r = -0.701 to -0.793) represents a signature
-            absent from atmospheric loading mechanisms
-        </li>
-        <li>
-            Planetary correlations: Eight Bonferroni-significant astronomical
-            event fits (mostly non-event-locked on audit) with mass scaling
-            analysis showing no significant correlation (r = -0.156),
-            inconsistent with simple Newtonian mass-distance mechanisms.
-            Limited statistical power (n≈5 planets, 2.5 y) requires cautious
-            interpretation, though pattern does not support terrestrial
-            atmospheric origin
+            Planetary selectivity control: outer-planet opposition tests show no $GM/r^2$ or $GM/r^3$ scaling ($p &gt; 0.5$) and no zero-lag $\pm 15$ d opposition pulse under estimator- and season-matched controls (Paper 2), consistent with datum absorption of static common-mode potentials rather than terrestrial atmospheric forcing
         </li>
     </ul>
 
@@ -2302,7 +2292,7 @@
         mismatches for other geophysical processes, supports the interpretation
         as novel field coupling transcending conventional Earth system
         processes. Crucially, the signal's coupling with non-terrestrial drivers
-        (orbital velocity, planetary positions) is fundamentally inconsistent
+        (heliocentric orbital velocity, celestial-coordinate alignment) is fundamentally inconsistent
         with an origin in Earth's atmospheric or geophysical systems.
     </p>
 </div>
@@ -3310,7 +3300,7 @@
 
     <h3>Physical Parameter Space Constraints</h3>
     <p>
-        The observed Temporal Topology correlation length λ<sub>T</sub> = 3,330-4,549 km defines the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) = (3M<sub>⊕</sub>/4πρ<sub>T</sub>)<sup>1/3</sup> ≈ 4,150 km (ρ<sub>T</sub> ≈ 20 g/cm³; Paper 6); across products the fitted scale spans ~1.0–4.8×10<sup>3</sup> km under documented estimator and product conditioning, with the same band-ordered profile recovered in each product (MGEX 1,862 ± 155 km; Paper 14, Step 3.5). The measured covariance scale is not a scalar Compton-wavelength measurement. Precision constraints instead apply to the observable clock-covariance and shear channels separately:
+        The observed Temporal Topology correlation length λ<sub>T</sub> = 3,330-4,549 km defines the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) = (3M<sub>⊕</sub>/4πρ<sub>T</sub>)<sup>1/3</sup> ≈ 4,150 km (ρ<sub>T</sub> ≈ 20 g/cm³; Paper 6); across products the fitted scale spans ~1.0–4.8×10<sup>3</sup> km under documented estimator and product conditioning, with the same band-ordered profile recovered in each product (MGEX 1,925 ± 123 km; Paper 14, Step 3.5). The measured covariance scale is not a scalar Compton-wavelength measurement. Precision constraints instead apply to the observable clock-covariance and shear channels separately:
     </p>
     <ul>
         <li>
@@ -3552,7 +3542,7 @@
                 <tr style="border-bottom: 1px solid #ddd;">
                     <td style="padding: 8px;"><strong>Common-view satellite orbit / clock-datum projection</strong></td>
                     <td style="padding: 8px;">Radial orbit error or zero-sum reference-clock constraint projecting onto shared-visibility station pairs</td>
-                    <td style="padding: 8px;">40-realization synthetic visibility + datum kernel on true CODE SP3 ephemerides and MGEX 30 s satellite clocks gives $\lambda \ge 5{,}075$ km (medians $7.3\text{--}21.6\times10^3$ km) and mandatory $8\text{--}12$ Mm anticorrelation ($C_0=-0.43$ to $-0.94$), whereas observed data show $\lambda_T = 3{,}330\text{--}4{,}549$ km and $C_0 \approx -0.02$ (Steps 5.0, 5.2).</td>
+                    <td style="padding: 8px;">40-realization synthetic visibility + datum kernel on true CODE SP3 ephemerides and MGEX 30 s satellite clocks gives $\lambda \ge 5{,}075$ km (medians $7.3\text{--}21.6\times10^3$ km; analytical $>10^\circ$-elevation visibility-datum kernel $\lambda_{\rm datum} \approx 54{,}856$ km) and mandatory $8\text{--}12$ Mm anticorrelation ($C_0=-0.43$ to $-0.94$), whereas observed data show $\lambda_T = 3{,}330\text{--}4{,}549$ km and $C_0 \approx -0.02$.</td>
                     <td style="padding: 8px;">Excluded as source of the $3.3\text{--}4.5$ Mm scale; in-center ambiguity-fixing internals tested by non-GNSS optical fiber links (§4.10).</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #ddd;">
@@ -3576,7 +3566,7 @@
                 <tr style="border-bottom: 1px solid #ddd;">
                     <td style="padding: 8px;"><strong>Station hardware / atomic-standard family</strong></td>
                     <td style="padding: 8px;">Common-vendor rubidium/cesium/H-maser drift or cable temperature sensitivity</td>
-                    <td style="padding: 8px;">Stratification by oscillator type (H-maser vs. Cs vs. Rb) and monument class across IGS/MGEX networks retains the exponential decay profile and CMB-aligned anisotropy axis ($\sim 18^\circ$ from CMB dipole; Solar Apex excluded).</td>
+                    <td style="padding: 8px;">Stratification by oscillator type (H-maser vs. Cs vs. Rb) and monument class across IGS/MGEX networks retains the exponential decay profile and in-ecliptic anisotropy axis ($\sim 6^\circ$ from Earth's aphelion velocity tangent, $\sim 160^\circ\text{--}162^\circ$ from the CMB dipole apex; Solar Apex excluded).</td>
                     <td style="padding: 8px;">Co-located GNSS-minus-TWSTFT and PTB&ndash;SYRTE optical-fiber time transfer (§4.10).</td>
                 </tr>
             </tbody>
@@ -3608,7 +3598,7 @@
             scaling with baseline separation d as
             ΔC(d) ∝ [1 − exp(−d/λ<sub>T</sub>)] (yielding ~21% of the asymptotic
             plateau across a d = 1,000 km optical-fiber link such as PTB–SYRTE
-            and ~39% across a d = 2,000 km link such as PTB–SYRTE–NPL/INRIM). Existing fibre-linked comparisons already probe the lower part of this range. The PTB–SYRTE Sr/Sr comparison over a 1415 km fibre (690 km baseline) reached a remote-comparison instability of about (1–3) × 10<sup>−17</sup> at τ = 10<sup>4</sup> s, with frequency agreement (4.7 ± 5.0) × 10<sup>−17</sup> over 145 h (Lisdat et al. 2016, <em>Nat. Commun.</em> 7, 12443). At this baseline the predicted differential amplitude is 14–19% of the plateau, (1.4–8.6) × 10<sup>−17</sup> at 10<sup>4</sup> s, placing the lower half of the range at current sensitivity. Reanalysing the public ratio time series from the 2022 coordinated PTB–SYRTE–INRIM campaign (Lindvall et al. 2025, arXiv:2505.06763) for the distance-structured, annually modulated covariance predicted here provides a further test.
+            and ~39% across a d = 2,000 km link such as PTB–SYRTE–NPL/INRIM). Existing fibre-linked comparisons already probe this regime. The PTB–SYRTE Sr/Sr comparison over a 1415 km fibre (690 km baseline) reached a remote-comparison instability of about (1–3) × 10<sup>−17</sup> at τ = 10<sup>4</sup> s, with frequency agreement (4.7 ± 5.0) × 10<sup>−17</sup> over 145 h (Lisdat et al. 2016, <em>Nat. Commun.</em> 7, 12443). At this baseline the predicted differential amplitude is 14–19% of the plateau, (1.4–8.6) × 10<sup>−17</sup> at 10<sup>4</sup> s and (2.1–12.0) × 10<sup>−18</sup> at 10<sup>5</sup> s. In the subsequent 65-day March–April 2023 European optical-fibre campaign connecting seven optical clocks across NPL, LNE-SYRTE, PTB, and INRIM via 785–2,393 km actively phase-stabilised links (Pizzocaro et al. 2026, <em>Phys. Rev. Research</em> 8, 033250; dataset <code>10.5281/zenodo.16539534</code>), pushing remote campaign uncertainties down to 2–6 × 10<sup>−18</sup> across the 705–915 km NPL–PTB–INRIM baselines reveals a non-white DerSimonian–Laird excess between-day floor of τ<sub>DL</sub> = 8.68–27.92 × 10<sup>−18</sup> (with the three 705 km NPL–PTB pairs clustering at 8.68, 9.65, and 10.61 × 10<sup>−18</sup>, and excess τ = 40,000 s Allan deviation σ<sub>exc</sub>(40 ks) = 5.95–12.98 × 10<sup>−18</sup>, alongside a statistically significant lunar M<sub>2</sub> amplitude enhancement across the 705 km baseline at Fisher combined p = 0.0014 raw, 0.0019 demeaned) versus τ<sub>DL</sub> = 0.00 × 10<sup>−18</sup> and σ<sub>exc</sub>(40 ks) = 0.00 × 10<sup>−18</sup> on the co-located 0 km NPL Yb<sup>+</sup>/Sr pair (7.86 × 10<sup>−18</sup> locally at PTB; simultaneous 1 s common-epoch 4-clock baseline excess σ<sub>baseline</sub> = 7.62–7.74 × 10<sup>−18</sup> per remote link; Paper 33, Step 181), directly matching the predicted 10<sup>−17</sup>–10<sup>−18</sup> screened floor while the Doppler-cancelled NPL–PTB link constrains static differential frequency-ratio offsets to −7.1 ± 7.7 × 10<sup>−18</sup> (1σ; conditional 95% single-effect envelope ≤ 2.2 × 10<sup>−17</sup>).
             Because state-of-the-art phase-stabilized optical-fiber links and
             Sr/Yb lattice clocks achieve fractional frequency instabilities of
             σ<sub>y</sub> ≤ 10<sup>−17</sup>–10<sup>−18</sup> at τ<sub>int</sub> ≥ 10<sup>4</sup> s—two to three

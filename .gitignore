@@ -132,3 +132,6 @@ site-code-longspan/dist/
 
 .devin/
 manuscripts/
+
+# Cleanup / hygiene rules
+.pytest_cache/

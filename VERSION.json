@@ -1,20 +1,20 @@
 {
-  "version": "0.28",
+  "version": "0.29",
   "codename": "Jaipur",
-  "date": "2026-10-17",
+  "date": "2026-12-15",
   "paper": "1",
   "changes": [
     "Rolled companion citations forward (Paper 11 → v0.11)",
     "Synced the shared core library to the corrected corpus constants"
   ],
-  "previous_version": "0.27",
+  "previous_version": "0.28",
   "previous_date": "2026-09-30",
   "description": "Paper 1: Global Time Echoes: Distance-Structured Correlations in GNSS Clocks",
   "impact": "Clean separation of papers into individual repositories for consistency",
-  "short_description": "Global Time Echoes: Distance-Structured Correlations in GNSS Clocks. Multi-center analysis of 62.7M station-pair measurements across CODE, IGS, and ESA (2023-2025). Version 0.28 update.",
+  "short_description": "Global Time Echoes: Distance-Structured Correlations in GNSS Clocks. Multi-center analysis of 62.7M station-pair measurements across CODE, IGS, and ESA (2023-2025). Version 0.29 update.",
   "long_description": "Phase-coherent spectral analysis of 62.7 million station-pair measurements from 364 GNSS stations (2023-2025) reveals systematic distance-structured correlations in clock networks, following an exponential decay with a Temporal Topology correlation length of 3,330-4,549 km and consistent goodness-of-fit across three distinct analysis-center solutions on largely shared raw inputs (CODE, IGS Combined, ESA Final; R2 = 0.920-0.970).\n\nWebsite: https://mlsmawfield.com/tep/gnss-i/",
   "doi": "10.5281/zenodo.17127229",
   "zenodo_record": "17127229",
-  "pdf_filename": "B1-TEP-GNSS-v0.28-Jaipur.pdf",
-  "pdf_download_url": "https://zenodo.org/records/17127229/files/B1-TEP-GNSS-v0.28-Jaipur.pdf?download=1"
+  "pdf_filename": "B1-TEP-GNSS-v0.29-Jaipur.pdf",
+  "pdf_download_url": "https://zenodo.org/records/17127229/files/B1-TEP-GNSS-v0.29-Jaipur.pdf?download=1"
 }

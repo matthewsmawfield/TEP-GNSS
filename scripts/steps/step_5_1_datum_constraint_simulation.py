@@ -68,11 +68,11 @@ def run_datum_simulation():
         
         st_clocks = np.zeros(N_stations)
         for i in range(N_stations):
-            # Visibility condition (simplified: angle < 80 deg)
+            # Visibility condition (10 deg elevation mask above horizon => zenith angle < 80 deg)
             vec_s = sats - stations[i]
             norm_s = np.linalg.norm(vec_s, axis=1)
             cos_alpha = np.sum(stations[i] * (sats - stations[i]), axis=1) / (R_earth * norm_s)
-            visible = cos_alpha > np.cos(np.radians(100)) # roughly visible
+            visible = cos_alpha > np.cos(np.radians(80)) # >10 deg elevation above horizon
             if np.sum(visible) > 0:
                 st_clocks[i] = np.mean(dt_s[visible])
                 

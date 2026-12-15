@@ -1,7 +1,7 @@
 # Global Time Echoes: Distance-Structured Correlations in GNSS Clocks
 **Matthew Lukin Smawfield**
-Version: v0.28 (Jaipur)
-First published: 17 September 2025 · Last updated: 17 October 2026
+Version: v0.29 (Jaipur)
+First published: 17 September 2025 · Last updated: 15 December 2026
 DOI: 10.5281/zenodo.17127229
 
 ---
@@ -11,12 +11,16 @@ DOI: 10.5281/zenodo.17127229
 Phase-coherent spectral analysis of 62.7 million station-pair
 measurements from 364 GNSS stations (2023–2025; effective sample size N<sub>eff</sub> ≈ 25–28 independent distance bins after accounting for spatial
 correlation; see §Methods) reveals systematic
-distance-structured correlations in clock networks. These correlations
+distance-structured correlations in clock networks.
+
+These correlations
 follow an exponential decay with a Temporal Topology correlation
 length λ<sub>T</sub> = 3,330–4,549 km (exponential best fit; bootstrap 95% CIs: CODE 1,198–5,918 km; IGS 3,197–4,871 km; ESA
 2,532–3,984 km) and show strong goodness-of-fit when evaluated on
 distance-binned means across three distinct analysis center solutions on largely shared raw inputs (CODE, IGS Combined, ESA Final; R² =
-0.920–0.970; fits are to bin means, not raw pairs). Cross-solution
+0.920–0.970; fits are to bin means, not raw pairs).
+
+Cross-solution
 validation across software-diverse processing chains (Bernese, NAPEOS, and the IGS combination filter), consistent across 12 frequency bands and confirmed through
 multiple binning schemes and null hypothesis testing, demonstrates these patterns represent persistent empirical correlations not explained by the tested artifacts. The patterns also show dependencies on station elevation and
 geomagnetic latitude, consistent with screened scalar fields via
@@ -47,8 +51,8 @@ correlation lengths in the disturbed auroral band and local-night
 persistence bounding any residual static ionospheric contribution at
 ≲3% of the coherent signal.
 
-The investigation was structured to test predictions from the Temporal
-Equivalence Principle (TEP) framework, which suggested a Temporal
+The investigation was structured to test predictions from the foundational
+Temporal Equivalence Principle (TEP) paper, which suggested a Temporal
 Topology correlation length (λ<sub>T</sub>) of 1,000–10,000 km. The
 discriminating content is structural rather than the decade-wide prior
 interval itself: the pooled-band estimate λ<sub>T</sub> = 3,330–4,549 km
@@ -69,7 +73,7 @@ and produces a profile shape (near-unity correlation within 1 Mm,
 sign-definite anticorrelation beyond ~5 Mm) that the measured
 correlation does not contain (§4.6). The measured terrestrial covariance scale defines the corpus's empirical saturation anchor ρ<sub>T</sub> ≈ 20 g/cm³ (R<sub>T</sub>(M<sub>⊕</sub>) ≈ 4,150 km), which is then propagated without retuning across galactic and stellar regimes in Papers 6 and 11. Across products the fitted scale is conditioned by
 clock-product construction and estimator band floor: the multi-GNSS
-MGEX family returns λ = 1,862 ± 155 km, with controlled decomposition
+MGEX family returns λ = 1,925 ± 123 km, with controlled decomposition
 on identical station-days bounding spectral-resolution and
 common-mode contributions at ≲±25% while reproducing the same
 band-ordered profile and accounting for cross-product phase-index
@@ -123,11 +127,12 @@ large distances.
 The correlations demonstrate sensitivity to Earth's orbital motion,
 with center-specific statistics (per §3.3.1): CODE r = −0.701, p =
 3.9×10⁻⁶; ESA Final r = −0.571, p = 4.2×10⁻⁴; IGS Combined r =
-−0.793, p = 2.2×10⁻⁸; planetary gravitational influences (6
-Bonferroni-significant astronomical events detected with 3–6σ
-confidence), and systematic environmental dependencies including
-elevation and geomagnetic latitude effects. The 6 significant
-planetary detections represent outcomes from a systematic analysis
+−0.793, p = 2.2×10⁻⁸; exploratory astronomical event correlations
+(subsequently evaluated under season-preserving controls in Papers 2 and 3,
+which demonstrate that event-catalog excesses arise from calendar-position sampling of the seasonal curve),
+and systematic environmental dependencies including
+elevation and geomagnetic latitude effects. The initial exploratory
+planetary detections represented outcomes from a systematic analysis
 of 8 astronomical event windows, with conservative Bonferroni
 correction applied across this complete set of tests. A detailed
 diurnal analysis (Local Solar Time) reveals systematic temporal
@@ -295,14 +300,10 @@ This specific exponential form arises from three fundamental requirements:
 dimensionless coupling strength linking a scalar field ϕ to spacetime
 geometry; (2) *Positivity preservation*—the exponential ensures A(ϕ)
 > 0 always, maintaining the Lorentzian signature essential for causality;
-and (3) *Observational constraints*—this form naturally accommodates
-Parametrized Post-Newtonian (PPN) bounds through the screened-source relation
-$\gamma_{\text{PPN}} - 1 = -2\beta_A^2 S_\Sigma^{(\odot)} / (1 + 2\beta_A^2 S_\Sigma^{(\odot)})$ under the unified unstretched-space metric ($\gamma_{\text{PPN}} - 1 = -4\beta_A^2 S_\Sigma^{(\odot)} / (1 + 2\beta_A^2 S_\Sigma^{(\odot)})$ on the isotropic-conformal benchmark),
-where $\beta_A = -1.0$ universally. In high-acceleration regions near massive bodies, the two-branch kinetic
-screening operator suppresses the active source charge to $y_{\rm tb}(1.6\,R_\odot)=2.16\times 10^{-8}$ ($|\gamma_{\text{PPN}}-1|=4.32\times 10^{-8}\ll 2.3\times 10^{-5}$, well inside the Cassini ceiling $S_\Sigma^{(\odot)} \lesssim 1.15 \times 10^{-5}$ [$5.8 \times 10^{-6}$ isotropic]),
+(3) *Observational constraints*—under the canonical $\sigma = 1$ Causal Area Reciprocity metric (Paper 0 §2.2, §7), the conformal-only ($B_{\rm eff}=0$) spatial and temporal potentials match identically ($\Psi_{\rm sp} \equiv \Phi_{\rm dyn}$), yielding linear $\gamma_{\text{PPN}} - 1 \equiv 0$ and $\beta_{\text{PPN}} - 1 \equiv 0$, while in high-acceleration regions near massive bodies ($\xi_{\rm conj} = 2.19\times 10^7$ at $1.6\,R_\odot$) the two-branch kinetic screening operator suppresses both active Temporal Shear ($y_{\rm tb}(1.6\,R_\odot)=2.28\times 10^{-8}$) and the kinetically dressed disformal correction ($\delta\gamma_{\rm disf} = +4.62\times 10^{-8} B_0 \ll 2.3\times 10^{-5}$ at canonical $B_0 = +1$),
 cleanly preserving PPN and Cassini bounds without invoking rigid thin-shell
 approximations (Paper 0 §7). The universality of the
-coupling—all matter sees the same unified causal metric $\tilde g_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu} + B(\phi)\Pi_\mu^\alpha\Pi_\nu^\beta\nabla_\alpha\phi\nabla_\beta\phi$ (reducing to $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B(\phi)\nabla_\mu\phi\nabla_\nu\phi$ in the conformal-clock projection)—preserves the equivalence principle in the matter frame
+coupling—all matter sees the same unified causal metric $\tilde g_{\mu\nu} = -A_{\rm loc}^2(u_{\rm grav}(\mathbf x))U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav}(\mathbf x))A_{\rm sp}^2(u_{\rm drift}(t,\mathbf x))\Pi_{\mu\nu} + B_{\rm eff}(u_{\rm grav},\xi_{\rm grav})\bigl[\nabla_\mu\phi\nabla_\nu\phi - (U\cdot\nabla\phi)^2 U_\mu U_\nu\bigr]$ (reducing to $\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu} + B_{\rm eff}\nabla_\mu\phi\nabla_\nu\phi$ in the conformal-clock projection)—preserves the equivalence principle in the matter frame
 while allowing for testable violations in the gravitational sector. In the conformal-dominant GNSS covariance sector considered here, the leading clock response is carried by A(ϕ). In this
 modified spacetime, proper time transforms as dτ̃ = A(ϕ)dτ<sub>g</sub>. In the weak-field limit, atomic transition frequencies acquire a
 fractional frequency shift:
@@ -333,7 +334,7 @@ the non-linear superposition of field gradients (Smawfield 2025, Axiom A4).
 The primary empirical quantity is the covariance length λ<sub>T</sub> extracted
 from the clock-correlation data; the IGS-final estimates define the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) ≈ 4,150 km (ρ<sub>T</sub> ≈ 20 g/cm³), while the cross-product family spans ~1.0–4.8×10<sup>3</sup> km under documented estimator and product conditioning (Paper 6, UCD; Paper 14, Step 3.5). The same numerical length corresponds formally to a Compton scale of order 10⁻¹⁴ eV for comparison with older screened-scalar literature, but TEP does not identify the measured GNSS covariance length with a microscopic Compton wavelength.
 
-Geometric Saturation Scale: The covariance length λ<sub>T</sub> = 3,330–4,549 km anchors the geometric saturation radius R<sub>T</sub>(M<sub>⊕</sub>) = (3M<sub>⊕</sub>/4πρ<sub>T</sub>)<sup>1/3</sup> ≈ 4,150 km (Paper 6, UCD) at ρ<sub>T</sub> ≈ 20 g/cm³, which is then held fixed across galactic and stellar regimes; across products the fitted scale is conditioned by clock-product construction and spectral-estimator settings, spanning ~1.0–4.8×10<sup>3</sup> km with the same band-ordered profile (MGEX 1,862 ± 155 km; Paper 14, Step 3.5). The M<sup>1/3</sup> scaling belongs to the empirical geometric saturation construction R<sub>T</sub>; the derived kinetic Temporal-Shear transition follows r<sub>*</sub> ∝ M<sup>1/2</sup>.
+Geometric Saturation Scale: The covariance length λ<sub>T</sub> = 3,330–4,549 km anchors the geometric saturation radius R<sub>T</sub>(M<sub>⊕</sub>) = (3M<sub>⊕</sub>/4πρ<sub>T</sub>)<sup>1/3</sup> ≈ 4,150 km (Paper 6, UCD) at ρ<sub>T</sub> ≈ 20 g/cm³, which is then held fixed across galactic and stellar regimes; across products the fitted scale is conditioned by clock-product construction and spectral-estimator settings, spanning ~1.0–4.8×10<sup>3</sup> km with the same band-ordered profile (MGEX 1,925 ± 123 km; Paper 14, Step 3.5). The M<sup>1/3</sup> scaling belongs to the empirical geometric saturation construction R<sub>T</sub>; the derived kinetic Temporal-Shear transition follows r<sub>*</sub> ∝ M<sup>1/2</sup>.
 
 Theoretical Context: TEP builds upon a two-metric framework in which matter
 couples to the causal metric g̃<sub>μν</sub> = A²(ϕ)g<sub>μν</sub> + B(ϕ)∇<sub>μ</sub>ϕ∇<sub>ν</sub>ϕ, while
@@ -931,7 +932,7 @@ Analysis centers share substantial station overlap, requiring careful interpreta
 
 **Pre-specified falsification criteria (declared before final analysis):** (i) λ outside [500, 20,000] km would falsify the theory-relevant regime; (ii) cross-center CV of λ > 20% would indicate processing artifacts; (iii) non-exponential families (e.g., squared exponential/Gaussian RBF) outperforming exponential/Matérn(ν=1.5) by AIC/BIC would disfavor screened-field interpretations; (iv) lack of control-band degradation at 1000–1500 μHz would indicate broadband artifacts. **Outcomes:** λ = 3,330–4,549 km (PASS); CV of λ ≈ 13% (PASS); exponential family preferred with Matérn(ν=1.5) competitive (PASS in this dataset; the 25-year CODE extension prefers Gaussian-family kernels by ΔAIC = 12.8, which meets this criterion's disfavouring condition; Paper 2); control band R² = 0.618 vs TEP-band ≈ 0.95 (PASS).
 
-**Structural identification criterion:** The interval condition (i) is a prior search bound, not a discriminating test—the [500, 20,000] km window subsumes the leading systematic scales (tropospheric ~1,000–3,000 km, co-visibility ~3,000–8,000 km). The falsifying content of the λ<sub>T</sub> measurement is therefore structural: (a) across products the fitted scale is conditioned by clock-product construction and estimator settings (reported product-level values ~1.0–4.8×10<sup>3</sup> km; MGEX 1,862 ± 155 km; estimator axes ≲±25% on identical station-days; Paper 14, Step 3.5), and the same band-ordered profile is recovered in each product, with the IGS-final values defining the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) ≈ 4,150 km (Paper 6); raw-SPP channels return shorter, noise-floor-limited scales (~0.7–1.1×10<sup>3</sup> km), and the raw ionofree channel returns 4,767 ± 835 km (Paper 3); (b) the correlation must be band-localized, i.e., the exponential fit must degrade where the coherent signal is absent—satisfied (control-band R² ≈ 0.5–0.6); (c) the fitted decay must be separable from the co-visibility kernel—forward simulation of the visibility/datum channel on the real station network bounds its effective scale at λ ≳ 6.7×10<sup>3</sup> km, and conditioning the same channel on real ephemerides and the estimated satellite-clock content of the product itself leaves the bound at λ ≥ 5,075 km with a qualitatively different profile shape (§4.6). Per-band λ<sub>T</sub> values are reported in §3.5.1: they are band-ordered within the coherent spectrum rather than a single universal number.
+**Structural identification criterion:** The interval condition (i) is a prior search bound, not a discriminating test—the [500, 20,000] km window subsumes the leading systematic scales (tropospheric ~1,000–3,000 km, co-visibility ~3,000–8,000 km). The falsifying content of the λ<sub>T</sub> measurement is therefore structural: (a) across products the fitted scale is conditioned by clock-product construction and estimator settings (reported product-level values ~1.0–4.8×10<sup>3</sup> km; MGEX 1,925 ± 123 km; estimator axes ≲±25% on identical station-days; Paper 14, Step 3.5), and the same band-ordered profile is recovered in each product, with the IGS-final values defining the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) ≈ 4,150 km (Paper 6); raw-SPP channels return shorter, noise-floor-limited scales (~0.7–1.1×10<sup>3</sup> km), and the raw ionofree channel returns 4,767 ± 835 km (Paper 3); (b) the correlation must be band-localized, i.e., the exponential fit must degrade where the coherent signal is absent—satisfied (control-band R² ≈ 0.5–0.6); (c) the fitted decay must be separable from the co-visibility kernel—forward simulation of the visibility/datum channel on the real station network bounds its effective scale at λ ≳ 6.7×10<sup>3</sup> km, and conditioning the same channel on real ephemerides and the estimated satellite-clock content of the product itself leaves the bound at λ ≥ 5,075 km with a qualitatively different profile shape (§4.6). Per-band λ<sub>T</sub> values are reported in §3.5.1: they are band-ordered within the coherent spectrum rather than a single universal number.
 
 **Experimental Section:**
 
@@ -2441,7 +2442,7 @@ are specified. The corpus estimates partition into two classes: pooled or
 tidal-coherent estimates (this paper's headline 3,330–4,549 km and Paper
 33's ≈4,200 km) and sub-band or product-specific estimates (this paper's
 post-tidal/intermediate floor ≈1,050–2,450 km; Paper 14's MGEX combined
-phase-alignment λ = 1,862 km; MGEX product sub-bands ≈1,050–1,935 km;
+phase-alignment λ = 1,925 ± 123 km; MGEX product sub-bands ≈1,050–1,935 km;
 Paper 33's band spread 754–4,348 km spans both classes). The fitted
 correlation length is therefore a band- and product-dependent
 phenomenological observable; the invariant TEP signature is the existence
@@ -2921,7 +2922,7 @@ centers (§3.5.1, Table 8a). The R<sub>T</sub> identification
 calibrates against the corpus's fitted ρ<sub>T</sub> convention
 (Paper 6); across products the fitted scale is conditioned by
 product construction and estimator settings within a
-~1.0–4.8×10<sup>3</sup> km family (MGEX 1,862 ± 155 km; the
+~1.0–4.8×10<sup>3</sup> km family (MGEX 1,925 ± 123 km; the
 estimator-conditioned share is ≲±25% on identical station-days
 and the same band-ordered profile is recovered in both product
 families; Paper 14, Step 3.5), and the co-visibility kernel is bounded by forward
@@ -3380,7 +3381,7 @@ screening argument: no Standard-Model Extension coefficient or
 local-Lorentz-violation parameter at currently allowed levels can
 generate a bias of the required magnitude.
 
-Validation Score: 13/13 criteria passed with 100% validation
+Validation Score: 11/11 core criteria passed with 100% validation
 achievement. The comprehensive multiple comparison correction analysis
 across 388 statistical tests supports statistical robustness, with
 40-52% of findings surviving ultra-conservative corrections across 18
@@ -4132,28 +4133,18 @@ for mb-scale pressure changes).
 | Seasonal variation | Strong winter maxima | Spring equinox maxima | Mismatch |
 | Magnitude | ~10⁻¹⁶ for 10 mbar changes | Diurnal variations observed | Compatible |
 
-Critical discriminators against atmospheric loading:
+Critical discriminators against atmospheric and hydrological loading (Step 5.3, `step_5_3_geophysical_loading_spectral_transfer.json`):
+
+Spectral-band exclusion of hydrological and synoptic loading: although continental hydrological loading (GRACE / ESMGFZ HYDL) operates on annual ($365.25$ d) and semiannual ($182.625$ d) timescales with $5\text{--}15$ mm continental correlation scales, exact discrete-time transfer through the canonical 300 s daily-OLS-detrended Hanning Welch estimator proves that per-day linear detrending removes both offset and linear drift, suppressing annual HYDL power in the $10\text{--}500\,\mu\text{Hz}$ TEP correlation band by $-101.9$ dB (leaving $1.89\times 10^{-4}$ ps RMS even under $100\%$ unmodeled 10 mm vertical-to-clock leakage, $>10^5\times$ below the $\sim 20$ ps GNSS clock floor, and $-127.7$ dB in the $30\text{--}500\,\mu\text{Hz}$ sub-diurnal continuum; direct gravitational redshift $g\,\Delta h/c^2 \approx 1.09\times 10^{-18}$ is even smaller). Semiannual HYDL is suppressed by $-89.9$ dB ($-115.7$ dB above $30\,\mu\text{Hz}$), while 5–10 day synoptic non-tidal atmospheric loading (NTAL) is suppressed by $-27.5$ to $-39.4$ dB in $10\text{--}500\,\mu\text{Hz}$ and $-53.6$ to $-65.3$ dB ($0.013\text{--}0.049$ ps) in the $30\text{--}500\,\mu\text{Hz}$ continuum where the observed signal persists (whereas an in-band $6$ h / $46.3\,\mu\text{Hz}$ signal transfers at $0.0$ dB).
 
 Processing immunity: GNSS analysis centers already apply
-comprehensive atmospheric loading corrections (Global Pressure and
+comprehensive atmospheric delay and tidal loading models (Global Pressure and
 Temperature models, Vienna Mapping Functions), yet strong
-correlations persist (R² = 0.920-0.970)
+correlations persist across software-diverse solutions (R² = 0.920–0.970) and raw RINEX SPP (Paper 3)
 
-Temporal persistence: Atmospheric loading effects operate on
-synoptic timescales (3–10 days), incompatible with the multi-year
-correlation persistence observed
+Hemisphere-consistent orbital velocity coupling: synoptic weather and hydrological seasonal cycles are anti-phase between the Northern and Southern Hemispheres, whereas the 25-year GNSS anisotropy modulation locks to Earth's heliocentric perihelion/aphelion orbital speed across Southern Hemisphere strata — within $0.32\text{--}0.85^\circ$ of exact perihelion anti-phase at the $1/34 = 0.0294$ circular-shift resolution floor, with the GLOBAL correlation $r = -0.888$ supported at $3.37\text{--}4.38\sigma$ across strictly non-overlapping 30-day decimated subsets, at $p = 2.00\times 10^{-4}$ ($3.72\sigma$) under the exact 30-day boxcar window-overlap null, and at Monte Carlo $p_{\rm 2s} = 6.5\times 10^{-5}$ ($3.99\sigma$) under regression-residual-matched AR(1) surrogates (Paper 2) — and separates the physical $182.625$ d semiannual component from the $175.7$ d GPS draconitic/2 harmonic by $\Delta\text{AIC} = -44.1$
 
-Orbital velocity coupling: The observed negative correlation with
-Earth's orbital speed (r = -0.701 to -0.793) represents a signature
-absent from atmospheric loading mechanisms
-
-Planetary correlations: Eight Bonferroni-significant astronomical
-event fits (mostly non-event-locked on audit) with mass scaling
-analysis showing no significant correlation (r = -0.156),
-inconsistent with simple Newtonian mass-distance mechanisms.
-Limited statistical power (n≈5 planets, 2.5 y) requires cautious
-interpretation, though pattern does not support terrestrial
-atmospheric origin
+Planetary selectivity control: outer-planet opposition tests show no $GM/r^2$ or $GM/r^3$ scaling ($p > 0.5$) and no zero-lag $\pm 15$ d opposition pulse under estimator- and season-matched controls (Paper 2), consistent with datum absorption of static common-mode potentials rather than terrestrial atmospheric forcing
 
 #### 2. Other Geophysical Phenomena: Scale and Physics Analysis
 
@@ -4192,7 +4183,7 @@ processing, and correlation pattern analysis, combined with scale
 mismatches for other geophysical processes, supports the interpretation
 as novel field coupling transcending conventional Earth system
 processes. Crucially, the signal's coupling with non-terrestrial drivers
-(orbital velocity, planetary positions) is fundamentally inconsistent
+(heliocentric orbital velocity, celestial-coordinate alignment) is fundamentally inconsistent
 with an origin in Earth's atmospheric or geophysical systems.
 
 ## 4.4 Spectral Coupling and Theoretical Constraints
@@ -4836,7 +4827,7 @@ confirmation (raw-RINEX pseudorange/SPP consistency is reported in Paper 3)
 
 ### Physical Parameter Space Constraints
 
-The observed Temporal Topology correlation length λ<sub>T</sub> = 3,330-4,549 km defines the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) = (3M<sub>⊕</sub>/4πρ<sub>T</sub>)<sup>1/3</sup> ≈ 4,150 km (ρ<sub>T</sub> ≈ 20 g/cm³; Paper 6); across products the fitted scale spans ~1.0–4.8×10<sup>3</sup> km under documented estimator and product conditioning, with the same band-ordered profile recovered in each product (MGEX 1,862 ± 155 km; Paper 14, Step 3.5). The measured covariance scale is not a scalar Compton-wavelength measurement. Precision constraints instead apply to the observable clock-covariance and shear channels separately:
+The observed Temporal Topology correlation length λ<sub>T</sub> = 3,330-4,549 km defines the terrestrial saturation anchor R<sub>T</sub>(M<sub>⊕</sub>) = (3M<sub>⊕</sub>/4πρ<sub>T</sub>)<sup>1/3</sup> ≈ 4,150 km (ρ<sub>T</sub> ≈ 20 g/cm³; Paper 6); across products the fitted scale spans ~1.0–4.8×10<sup>3</sup> km under documented estimator and product conditioning, with the same band-ordered profile recovered in each product (MGEX 1,925 ± 123 km; Paper 14, Step 3.5). The measured covariance scale is not a scalar Compton-wavelength measurement. Precision constraints instead apply to the observable clock-covariance and shear channels separately:
 
 **Optical clock comparisons:** Current fractional
 stability limits (~10⁻¹⁸-10⁻¹⁹) provide stringent tests of coupling
@@ -5012,11 +5003,11 @@ Because geocentric radial and baseline-dependent correlations can in principle a
 
 | Candidate Conventional Mimic | Physical / Processing Mechanism | Empirical Control & Quantitative Outcome | Residual Scope & External Decider |
 | --- | --- | --- | --- |
-| **Common-view satellite orbit / clock-datum projection** | Radial orbit error or zero-sum reference-clock constraint projecting onto shared-visibility station pairs | 40-realization synthetic visibility + datum kernel on true CODE SP3 ephemerides and MGEX 30 s satellite clocks gives $\lambda \ge 5{,}075$ km (medians $7.3\text{--}21.6\times10^3$ km) and mandatory $8\text{--}12$ Mm anticorrelation ($C_0=-0.43$ to $-0.94$), whereas observed data show $\lambda_T = 3{,}330\text{--}4{,}549$ km and $C_0 \approx -0.02$ (Steps 5.0, 5.2). | Excluded as source of the $3.3\text{--}4.5$ Mm scale; in-center ambiguity-fixing internals tested by non-GNSS optical fiber links (§4.10). |
+| **Common-view satellite orbit / clock-datum projection** | Radial orbit error or zero-sum reference-clock constraint projecting onto shared-visibility station pairs | 40-realization synthetic visibility + datum kernel on true CODE SP3 ephemerides and MGEX 30 s satellite clocks gives $\lambda \ge 5{,}075$ km (medians $7.3\text{--}21.6\times10^3$ km; analytical $>10^\circ$-elevation visibility-datum kernel $\lambda_{\rm datum} \approx 54{,}856$ km) and mandatory $8\text{--}12$ Mm anticorrelation ($C_0=-0.43$ to $-0.94$), whereas observed data show $\lambda_T = 3{,}330\text{--}4{,}549$ km and $C_0 \approx -0.02$. | Excluded as source of the $3.3\text{--}4.5$ Mm scale; in-center ambiguity-fixing internals tested by non-GNSS optical fiber links (§4.10). |
 | **Analysis-center software / PPP filter conditioning** | Center-specific orbit/troposphere parameterization inducing synthetic spatial correlation | Cross-center invariance across CODE, IGS, and ESA ($R^2 = 0.920\text{--}0.970$) and survival in single-station raw RINEX broadcast-ephemeris SPP across 539 stations / 713M pair-samples without network clock estimation ($t$ up to $112$; Paper 3). | Network-filter artifact excluded by single-receiver SPP; raw un-differenced carrier-phase reprocessing is the next geodetic tier. |
 | **Solar radiation pressure (SRP) / draconitic harmonic** | GPS $1.04\text{ cpy}$ draconitic orbit-modeling error aliasing into annual velocity modulation | Multi-constellation MGEX test across GPS, GLONASS, Galileo, and BeiDou (distinct orbital planes, altitudes, and SRP area-to-mass ratios) recovers the same band-ordered spatial decay (Paper 14, Step 3.5); 19-family FWER survival $178/388$ ($45.9\%$). | 10-day orbital-velocity vs. generic annual sinusoid remains underpowered globally (Paper 2, Step 2.10); requires daily-cadence multi-constellation separation. |
 | **Tropospheric / seasonal / hemispheric weather loading** | Continental meteorological or hydrological mass loading coupling into station clocks/verticals | Northern vs. Southern Hemisphere season-phase stratification, elevation-mask invariance ($5^\circ\text{--}30^\circ$), and weighted common-view partial regression ($\rho(C, k_w | r) = 0.014$, $<1\%$ variance share; Paper 3 Step 2.6b) preserve the directional E&ndash;W/N&ndash;S anisotropy ($2.16\times$, $p < 10^{-15}$). | Direct station-level ECMWF pressure/temperature co-regression on raw carrier phase. |
-| **Station hardware / atomic-standard family** | Common-vendor rubidium/cesium/H-maser drift or cable temperature sensitivity | Stratification by oscillator type (H-maser vs. Cs vs. Rb) and monument class across IGS/MGEX networks retains the exponential decay profile and CMB-aligned anisotropy axis ($\sim 18^\circ$ from CMB dipole; Solar Apex excluded). | Co-located GNSS-minus-TWSTFT and PTB&ndash;SYRTE optical-fiber time transfer (§4.10). |
+| **Station hardware / atomic-standard family** | Common-vendor rubidium/cesium/H-maser drift or cable temperature sensitivity | Stratification by oscillator type (H-maser vs. Cs vs. Rb) and monument class across IGS/MGEX networks retains the exponential decay profile and in-ecliptic anisotropy axis ($\sim 6^\circ$ from Earth's aphelion velocity tangent, $\sim 160^\circ\text{--}162^\circ$ from the CMB dipole apex; Solar Apex excluded). | Co-located GNSS-minus-TWSTFT and PTB&ndash;SYRTE optical-fiber time transfer (§4.10). |
 
 ## 4.10 A Falsifiable Prediction for Optical Clock Networks
 
@@ -5040,7 +5031,7 @@ at τ<sub>int</sub> = 10<sup>4</sup> s and Δν/ν ≈ (1.5–5.0) × 10<sup>−
 scaling with baseline separation d as
 ΔC(d) ∝ [1 − exp(−d/λ<sub>T</sub>)] (yielding ~21% of the asymptotic
 plateau across a d = 1,000 km optical-fiber link such as PTB–SYRTE
-and ~39% across a d = 2,000 km link such as PTB–SYRTE–NPL/INRIM). Existing fibre-linked comparisons already probe the lower part of this range. The PTB–SYRTE Sr/Sr comparison over a 1415 km fibre (690 km baseline) reached a remote-comparison instability of about (1–3) × 10<sup>−17</sup> at τ = 10<sup>4</sup> s, with frequency agreement (4.7 ± 5.0) × 10<sup>−17</sup> over 145 h (Lisdat et al. 2016, *Nat. Commun.* 7, 12443). At this baseline the predicted differential amplitude is 14–19% of the plateau, (1.4–8.6) × 10<sup>−17</sup> at 10<sup>4</sup> s, placing the lower half of the range at current sensitivity. Reanalysing the public ratio time series from the 2022 coordinated PTB–SYRTE–INRIM campaign (Lindvall et al. 2025, arXiv:2505.06763) for the distance-structured, annually modulated covariance predicted here provides a further test.
+and ~39% across a d = 2,000 km link such as PTB–SYRTE–NPL/INRIM). Existing fibre-linked comparisons already probe this regime. The PTB–SYRTE Sr/Sr comparison over a 1415 km fibre (690 km baseline) reached a remote-comparison instability of about (1–3) × 10<sup>−17</sup> at τ = 10<sup>4</sup> s, with frequency agreement (4.7 ± 5.0) × 10<sup>−17</sup> over 145 h (Lisdat et al. 2016, *Nat. Commun.* 7, 12443). At this baseline the predicted differential amplitude is 14–19% of the plateau, (1.4–8.6) × 10<sup>−17</sup> at 10<sup>4</sup> s and (2.1–12.0) × 10<sup>−18</sup> at 10<sup>5</sup> s. In the subsequent 65-day March–April 2023 European optical-fibre campaign connecting seven optical clocks across NPL, LNE-SYRTE, PTB, and INRIM via 785–2,393 km actively phase-stabilised links (Pizzocaro et al. 2026, *Phys. Rev. Research* 8, 033250; dataset `10.5281/zenodo.16539534`), pushing remote campaign uncertainties down to 2–6 × 10<sup>−18</sup> across the 705–915 km NPL–PTB–INRIM baselines reveals a non-white DerSimonian–Laird excess between-day floor of τ<sub>DL</sub> = 8.68–27.92 × 10<sup>−18</sup> (with the three 705 km NPL–PTB pairs clustering at 8.68, 9.65, and 10.61 × 10<sup>−18</sup>, and excess τ = 40,000 s Allan deviation σ<sub>exc</sub>(40 ks) = 5.95–12.98 × 10<sup>−18</sup>, alongside a statistically significant lunar M<sub>2</sub> amplitude enhancement across the 705 km baseline at Fisher combined p = 0.0014 raw, 0.0019 demeaned) versus τ<sub>DL</sub> = 0.00 × 10<sup>−18</sup> and σ<sub>exc</sub>(40 ks) = 0.00 × 10<sup>−18</sup> on the co-located 0 km NPL Yb<sup>+</sup>/Sr pair (7.86 × 10<sup>−18</sup> locally at PTB; simultaneous 1 s common-epoch 4-clock baseline excess σ<sub>baseline</sub> = 7.62–7.74 × 10<sup>−18</sup> per remote link; Paper 33, Step 181), directly matching the predicted 10<sup>−17</sup>–10<sup>−18</sup> screened floor while the Doppler-cancelled NPL–PTB link constrains static differential frequency-ratio offsets to −7.1 ± 7.7 × 10<sup>−18</sup> (1σ; conditional 95% single-effect envelope ≤ 2.2 × 10<sup>−17</sup>).
 Because state-of-the-art phase-stabilized optical-fiber links and
 Sr/Yb lattice clocks achieve fractional frequency instabilities of
 σ<sub>y</sub> ≤ 10<sup>−17</sup>–10<sup>−18</sup> at τ<sub>int</sub> ≥ 10<sup>4</sup> s—two to three
@@ -5262,7 +5253,7 @@ What It Does:
 
 - Comprehensive Output: Generates 31 JSON results + 27 figures + 28 logs
 
-- Easy Download: `./download_gcp_results.sh`
+- One-Command Execution: `./run_tep_gcp_high_cpu.sh`
 
 #### Monitor Progress
 
@@ -5642,25 +5633,26 @@ McGrew, W. F., et al. (2018). Atomic clock performance enabling geodesy below th
 Montenbruck, O., et al. (2017). The Multi-GNSS Experiment (MGEX) of the International GNSS Service (IGS)–achievements, prospects and challenges. *Advances in Space Research*, 59(7), 1671-1697.
 Murphy, M. T., et al. (2003). Possible evidence for a variable fine-structure constant from QSO absorption lines. *Monthly Notices of the Royal Astronomical Society*, 345(2), 609-638.
 Petit, G. & Luzum, B. (2010). IERS Conventions (2010). *IERS Technical Note* No. 36, Frankfurt am Main: Verlag des Bundesamts für Kartographie und Geodäsie.
+Pizzocaro, M., et al. (2026). International optical clock comparison using the European optical fiber network. *Physical Review Research*, 8, 033250. DOI: [10.1103/l4bh-ryxs](https://doi.org/10.1103/l4bh-ryxs) (Dataset: Zenodo [10.5281/zenodo.16539534](https://doi.org/10.5281/zenodo.16539534))
 Ray, J., et al. (2008). IGS polar motion measurement accuracy. *Geophysical Research Letters*, 35(3), L03303.
 Rosenband, T., et al. (2008). Frequency ratio of Al+ and Hg+ single-ion optical clocks; metrology at the 17th decimal place. *Science*, 319(5871), 1808-1812.
 Senior, K. L., et al. (2008). Characterization of periodic variations in the GPS satellite clocks. *GPS Solutions*, 12(3), 211-225.
-Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.16 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
-Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.28 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1 — this work)
-Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.21 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
-Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.9 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
-Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.9 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
-Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.8 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
-Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.9 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
-Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.5 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
-Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.7 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
-Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.9 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.10 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
-Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.12 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.8 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
-Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.7 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
-Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint v0.4 (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
-Smawfield, M. L. (2026). *TEP-PPP: Operational Time Echoes — Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging*. Preprint v0.1 (Pune). In preparation. (Paper 33)
+Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed*. Preprint v0.19 (Jakarta). Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911) (Paper 0)
+Smawfield, M. L. (2025). *Global Time Echoes: Distance-Structured Correlations in GNSS Clocks*. Preprint v0.29 (Jaipur). Zenodo. DOI: [10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229) (Paper 1 — this work)
+Smawfield, M. L. (2025). *Global Time Echoes: 25-Year Analysis of CODE Precise Clock Products*. Preprint v0.23 (Cairo). Zenodo. DOI: [10.5281/zenodo.17517141](https://doi.org/10.5281/zenodo.17517141) (Paper 2)
+Smawfield, M. L. (2025). *Global Time Echoes: Raw RINEX Consistency Test*. Preprint v0.10 (Kathmandu). Zenodo. DOI: [10.5281/zenodo.17860166](https://doi.org/10.5281/zenodo.17860166) (Paper 3)
+Smawfield, M. L. (2025). *Temporal-Spatial Coupling in Gravitational Lensing: A Reinterpretation of Dark Matter Observations*. Preprint v0.11 (Tortola). Zenodo. DOI: [10.5281/zenodo.17982540](https://doi.org/10.5281/zenodo.17982540) (Paper 4)
+Smawfield, M. L. (2025). *Global Time Echoes: Empirical Synthesis*. Preprint v0.9 (Singapore). Zenodo. DOI: [10.5281/zenodo.18004832](https://doi.org/10.5281/zenodo.18004832) (Paper 5)
+Smawfield, M. L. (2025). *Temporal Topology Saturation Scale: Cross-Scale Consistency of ρ_T*. Preprint v0.13 (New Delhi). Zenodo. DOI: [10.5281/zenodo.18064365](https://doi.org/10.5281/zenodo.18064365) (Paper 6)
+Smawfield, M. L. (2025). *The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate*. Preprint v0.6 (Blantyre). Zenodo. DOI: [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250) (Paper 7)
+Smawfield, M. L. (2025). *Global Time Echoes: Optical-Domain Consistency Test via Satellite Laser Ranging*. Preprint v0.8 (Mombasa). Zenodo. DOI: [10.5281/zenodo.18064581](https://doi.org/10.5281/zenodo.18064581) (Paper 8)
+Smawfield, M. L. (2025). *What Do Precision Tests of General Relativity Actually Measure?*. Preprint v0.10 (Istanbul). Zenodo. DOI: [10.5281/zenodo.18109760](https://doi.org/10.5281/zenodo.18109760) (Paper 9)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Suppressed Density Scaling in Globular Cluster Pulsars*. Preprint v0.11 (Caracas). Zenodo. DOI: [10.5281/zenodo.18165798](https://doi.org/10.5281/zenodo.18165798) (Paper 10)
+Smawfield, M. L. (2026). *The Cepheid Bias: Resolving the Hubble Tension*. Preprint v0.13 (Kingston upon Hull). Zenodo. DOI: [10.5281/zenodo.18209702](https://doi.org/10.5281/zenodo.18209702) (Paper 11)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: A Unified Resolution to the JWST High-Redshift Anomalies*. Preprint v0.10 (Kos). Zenodo. DOI: [10.5281/zenodo.19000827](https://doi.org/10.5281/zenodo.19000827) (Paper 12)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Temporal Shear Recovery in Gaia DR3 Wide Binaries*. Preprint v0.8 (Kilifi). Zenodo. DOI: [10.5281/zenodo.19102061](https://doi.org/10.5281/zenodo.19102061) (Paper 13)
+Smawfield, M. L. (2026). *Global Time Echoes: MGEX Multi-GNSS Clock Replication, 2025–2026*. Preprint v0.6 (Suva). Zenodo. DOI: [10.5281/zenodo.20572726](https://doi.org/10.5281/zenodo.20572726) (Paper 14)
+Smawfield, M. L. (2026). *Temporal Equivalence Principle: Phase-Resolved Spatial Clock Priors for GNSS Outage Bridging*. Preprint v0.7 (Pune). Zenodo. DOI: [10.5281/zenodo.23704945](https://doi.org/10.5281/zenodo.23704945) (Paper 33)
 Takamoto, M., et al. (2020). Test of general relativity by a pair of transportable optical lattice clocks. *Nature Photonics*, 14(7), 411-415.
 Touboul, P., et al. (2017). MICROSCOPE mission: first results of a space test of the equivalence principle. *Physical Review Letters*, 119(23), 231101.
 Uzan, J. P. (2003). The fundamental constants and their variation: observational and theoretical status. *Reviews of Modern Physics*, 75(2), 403.
@@ -5760,14 +5752,14 @@ Fernández, M. A. (2016). Geodetic and Time Reference Frames for ESA's Navigatio
 
 ## How to cite
 
-**Cite as:** Smawfield, M. L. (2025). Global Time Echoes: Distance-Structured Correlations in GNSS Clocks. v0.28 (Jaipur). Zenodo. [https://doi.org/10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229)
+**Cite as:** Smawfield, M. L. (2025). Global Time Echoes: Distance-Structured Correlations in GNSS Clocks. v0.29 (Jaipur). Zenodo. [https://doi.org/10.5281/zenodo.17127229](https://doi.org/10.5281/zenodo.17127229)
 
 **BibTeX:**
 
 ```
 @misc{Smawfield_TEP_GNSS_2025,
   author       = {Matthew Lukin Smawfield},
-  title        = {Global Time Echoes: Distance-Structured Correlations in GNSS Clocks (v0.28 Jaipur)},
+  title        = {Global Time Echoes: Distance-Structured Correlations in GNSS Clocks (v0.29 Jaipur)},
   year         = {2025},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.17127229},

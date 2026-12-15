@@ -1,5 +1,4 @@
-v0.28 (Jaipur) — 17 October 2026 — Autocorrelation-corrected orbital coupling, null-model covariance audit, and two-branch PPN alignment
+v0.29 (Jaipur) — 15 December 2026 — International fibre-linked optical-clock comparison and geophysical loading spectral-transfer control
 
-- Expanded the multi-centre validation and null-model covariance analysis across 36 months of CODE, IGS, and ESA clock products: orbital velocity coupling persists in 17 of 18 filter/metric/coherence cells (best r = -0.763, ~3.0 sigma after Bretherton autocorrelation correction; in-ecliptic preferred direction RA = 8 deg, Dec = +5 deg within 3.9 deg of Earth's aphelion velocity tangent) alongside season-preserving planetary-event controls
-- Clarified the physical definition of the saturation reference density rho_T ~ 20 g/cm^3 from the terrestrial correlation length lambda_T ~ 4,200 km and aligned Solar-System PPN screening with the two-branch solar profile (y_tb(1.6 R_sun) = 2.16 x 10^-8, |gamma_PPN - 1| = 4.32 x 10^-8)
-- Rolled companion citations forward and synchronized the shared core library
+- Integrated the Pizzocaro et al. (2026) international fibre-linked optical-clock comparison into the terrestrial clock-network discussion and added geophysical loading spectral-transfer bounds confirming separation from the 3,330 to 4,549 km coherence profile
+- Synchronized cross-product multi-GNSS comparison notes and companion citation versions across the geodetic series
