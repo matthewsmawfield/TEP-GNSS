@@ -1,4 +1,5 @@
-v0.29 (Jaipur) — 15 December 2026 — International fibre-linked optical-clock comparison and geophysical loading spectral-transfer control
+v0.30 (Jaipur) — 27 December 2026 — Expanded null-test verification, multiband reconciliation, and cross-corpus alignment
 
-- Integrated the Pizzocaro et al. (2026) international fibre-linked optical-clock comparison into the terrestrial clock-network discussion and added geophysical loading spectral-transfer bounds confirming separation from the 3,330 to 4,549 km coherence profile
-- Synchronized cross-product multi-GNSS comparison notes and companion citation versions across the geodetic series
+- Reconciled the three-center null-test synthesis across all 1,260 permutation iterations (mean signal-to-null ratio 32.4x, median 28.3x, range 23.0-62.6x, z = 14.4-31.9) and updated the multiband tidal mean correlation length (4,677 km) and multiple-testing survival counts (155 Bonferroni, 203 FDR-BH, and 178 family-wise of 388 tests).
+- Synchronized the 31-script pipeline accounting and cross-paper references with Paper 0 (Jakarta) and Paper 33 (Pune).
+- Streamlined results and discussion prose and standardized equation boxing and numbering across the manuscript.
